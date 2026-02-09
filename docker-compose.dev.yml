@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  fastapi-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: fastapi-app-dev
+    ports:
+      - "8000:8000"
+    environment:
+      - DEBUG=True
+      - HOST=0.0.0.0
+      - PORT=8000
+    env_file:
+      - .env
+    volumes:
+      - ./app:/app/app
+      - ./requirements.txt:/app/requirements.txt
+    restart: unless-stopped
+    networks:
+      - app-network-dev
+
+networks:
+  app-network-dev:
+    driver: bridge
